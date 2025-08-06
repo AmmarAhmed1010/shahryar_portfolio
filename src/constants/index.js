@@ -29,11 +29,13 @@ import {
   ecom,
   tripguide,
   threejs,
-   // <-- add this
 } from "../assets";
 
 export const navLinks = [
-
+  {
+    id: "home",
+    title: "Home",
+  },
   {
     id: "about",
     title: "About",
@@ -41,6 +43,18 @@ export const navLinks = [
   {
     id: "projects",
     title: "Projects",
+  },
+  {
+    id: "skills",
+    title: "Skills",
+  },
+  {
+    id: "resume",
+    title: "Resume",
+  },
+  {
+    id: "blog",
+    title: "Blog",
   },
   {
     id: "contact",
