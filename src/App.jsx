@@ -16,7 +16,7 @@ import PremiumResume from './components/premium/PremiumResume';
 import LoadingScreen from './components/ui/LoadingScreen';
 import ErrorBoundary from './components/ui/ErrorBoundary';
 import ThemeProvider from './components/ui/ThemeProvider';
-import CursorFollower from './components/ui/CursorFollower';
+// import CursorFollower from './components/ui/CursorFollower';
 import SoundManager from './components/ui/SoundManager';
 import ParticleSystem from './components/ui/ParticleSystem';
 import ScrollProgress from './components/ui/ScrollProgress';
@@ -97,7 +97,7 @@ const App = () => {
 
       {/* Premium UI Elements */}
       <ScrollProgress />
-      <CursorFollower isDarkMode={isDarkMode} />
+      {/* <CursorFollower isDarkMode={isDarkMode} /> */}
       <SoundManager enabled={soundEnabled} />
     </div>
   );

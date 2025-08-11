@@ -150,11 +150,8 @@ const ScrollProgress = () => {
           onClick={scrollToTop}
           whileHover={{ scale: 1.1, y: -2 }}
           whileTap={{ scale: 0.95 }}
-          className="fixed bottom-8 right-8 w-16 h-16 bg-black/20 backdrop-blur-xl border border-white/10 text-white rounded-2xl flex items-center justify-center shadow-2xl hover:shadow-blue-500/25 transition-all duration-500 z-40 group overflow-hidden"
+          className="fixed bottom-8 right-8 w-16 h-16  text-white  flex items-center justify-center shadow-2xl transition-all duration-500 z-40 group overflow-hidden"
         >
-          {/* Background glow */}
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 via-purple-500/20 to-cyan-500/20 rounded-2xl blur-lg opacity-50 group-hover:opacity-75 transition-opacity duration-300" />
-          
           {/* Icon with animation */}
           <motion.div
             whileHover={{ y: -1 }}
