@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Mail, Github, Linkedin, User as UserIcon, ArrowRight, MessageSquare, Clock as ClockIcon, Phone, MapPin } from 'lucide-react';
 
 const PremiumContact = ({ isDarkMode }) => {
   const [formData, setFormData] = useState({
@@ -24,21 +25,21 @@ const PremiumContact = ({ isDarkMode }) => {
 
   const contactMethods = [
     {
-      icon: '📧',
+      icon: <Mail className="w-6 h-6 text-blue-400" />,
       title: 'Email',
       value: 'shahryaralamft@gmail.com',
       description: 'Best for detailed project discussions',
       action: 'mailto:shahryaralamft@gmail.com'
     },
     {
-      icon: '💻',
+      icon: <Github className="w-6 h-6 text-gray-300" />,
       title: 'GitHub',
       value: 'github.com/shahryar',
       description: 'View my code and projects',
       action: 'https://github.com/shahryaralam688'
     },
     {
-      icon: '💼',
+      icon: <Linkedin className="w-6 h-6 text-blue-500" />,
       title: 'LinkedIn',
       value: 'linkedin.com/in/shahryar',
       description: 'Professional networking',
@@ -48,15 +49,11 @@ const PremiumContact = ({ isDarkMode }) => {
       
   ];
 
-  const stats = [
-    { label: 'GitHub Stars', value: '1.2K+', icon: '⭐' },
-    { label: 'Followers', value: '850+', icon: '👥' },
-    { label: 'Projects Completed', value: '25+', icon: '✅' },
-    { label: 'Client Satisfaction', value: '98%', icon: '😊' }
-  ];
+  
 
   return (
-    <div className="max-w-7xl mx-auto px-6">
+    <div className="relative max-w-7xl mx-auto px-6 py-16">
+  
       {/* Section Header */}
       <motion.div
         initial={{ opacity: 0, y: 50 }}
@@ -64,10 +61,16 @@ const PremiumContact = ({ isDarkMode }) => {
         viewport={{ once: true }}
         className="text-center mb-16"
       >
-        <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6">
-          Let's <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">Connect</span>
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-4">
+          <span className="h-2 w-2 rounded-full bg-blue-400 animate-pulse" />
+          <span className="text-xs tracking-wide text-gray-300">Premium Collaboration</span>
+        </div>
+        <h2 className="text-4xl lg:text-5xl font-extrabold text-white mb-4">
+          Let's
+          {' '}
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-400 to-purple-600">Connect</span>
         </h2>
-        <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+        <p className="text-lg lg:text-xl text-gray-300 max-w-3xl mx-auto">
           Ready to bring your iOS app idea to life? Let's discuss your project and create something amazing together.
         </p>
       </motion.div>
@@ -79,18 +82,8 @@ const PremiumContact = ({ isDarkMode }) => {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
         >
-          {/* Availability Status */}
-          <div className="flex items-center space-x-3 mb-8">
-            <div className={`w-3 h-3 rounded-full ${isOnline ? 'bg-green-400' : 'bg-red-400'}`}>
-              <div className={`w-3 h-3 rounded-full ${isOnline ? 'bg-green-400' : 'bg-red-400'} animate-ping`}></div>
-            </div>
-            <span className="text-white font-medium">
-              {isOnline ? 'Available for new projects' : 'Currently busy'}
-            </span>
-          </div>
-
           {/* 3D Contact Form */}
-          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8">
+          <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-8 shadow-xl shadow-blue-900/10">
             <h3 className="text-2xl font-bold text-white mb-6">Start a Project</h3>
             
             <form onSubmit={handleSubmit} className="space-y-6">
@@ -99,12 +92,13 @@ const PremiumContact = ({ isDarkMode }) => {
                   whileFocus={{ scale: 1.02 }}
                   className="relative"
                 >
+                  <UserIcon className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 w-5 h-5" />
                   <input
                     type="text"
                     placeholder="Your Name"
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
-                    className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:bg-white/15 transition-all duration-300"
+                    className="w-full bg-white/10 border border-white/20 rounded-lg pl-11 pr-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:bg-white/15 transition-all duration-300"
                     required
                   />
                   <motion.div
@@ -117,12 +111,13 @@ const PremiumContact = ({ isDarkMode }) => {
                   whileFocus={{ scale: 1.02 }}
                   className="relative"
                 >
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 w-5 h-5" />
                   <input
                     type="email"
                     placeholder="Email Address"
                     value={formData.email}
                     onChange={(e) => setFormData({...formData, email: e.target.value})}
-                    className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:bg-white/15 transition-all duration-300"
+                    className="w-full bg-white/10 border border-white/20 rounded-lg pl-11 pr-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:bg-white/15 transition-all duration-300"
                     required
                   />
                 </motion.div>
@@ -170,16 +165,21 @@ const PremiumContact = ({ isDarkMode }) => {
                 value={formData.message}
                 onChange={(e) => setFormData({...formData, message: e.target.value})}
                 rows={4}
-                className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:bg-white/15 transition-all duration-300 resize-none"
+                className="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:bg-white/15 transition-all duration-300 resize-none min-h-[120px]"
                 required
               />
+
+              <div className="flex items-center justify-between text-xs text-gray-400">
+                <span>Share goals, timeline, and any references if available.</span>
+                <span>{formData.message.length}/1000</span>
+              </div>
 
               <motion.button
                 type="submit"
                 disabled={isSubmitting}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-4 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
+                className="group relative overflow-hidden w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-4 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {isSubmitting ? (
                   <>
@@ -189,7 +189,6 @@ const PremiumContact = ({ isDarkMode }) => {
                 ) : (
                   <>
                     <span>Send Message</span>
-                    <span>🚀</span>
                   </>
                 )}
               </motion.button>
@@ -220,7 +219,7 @@ const PremiumContact = ({ isDarkMode }) => {
                 className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 hover:bg-white/10 transition-all duration-300 group"
               >
                 <div className="flex items-center space-x-4">
-                  <div className="text-3xl">{method.icon}</div>
+                  <div className="p-2 bg-white/10 rounded-lg">{method.icon}</div>
                   <div className="flex-1">
                     <h4 className="text-white font-semibold">{method.title}</h4>
                     <p className="text-blue-400">{method.value}</p>
@@ -230,61 +229,15 @@ const PremiumContact = ({ isDarkMode }) => {
                     className="text-gray-400 group-hover:text-white"
                     whileHover={{ x: 5 }}
                   >
-                    →
-                  </motion.div>
+                    <ArrowRight className="w-5 h-5" />
+             </motion.div>
                 </div>
               </motion.a>
             ))}
           </div>
 
-          {/* Social Proof Stats */}
-          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8">
-            <h3 className="text-2xl font-bold text-white mb-6 text-center">Social Proof</h3>
-            <div className="grid grid-cols-2 gap-6">
-              {stats.map((stat, index) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, scale: 0 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="text-center"
-                >
-                  <div className="text-3xl mb-2">{stat.icon}</div>
-                  <div className="text-2xl font-bold text-white mb-1">{stat.value}</div>
-                  <div className="text-gray-400 text-sm">{stat.label}</div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+       
 
-          {/* Location & Timezone */}
-          <div className="bg-gradient-to-r from-blue-500/10 to-purple-600/10 border border-blue-500/20 rounded-2xl p-8">
-            <h3 className="text-xl font-bold text-white mb-4">Location & Availability</h3>
-            <div className="space-y-4">
-              <div className="flex items-center space-x-3">
-                <span className="text-2xl">🌍</span>
-                <div>
-                  <p className="text-white font-medium">Pakistan (PKT)</p>
-                  <p className="text-gray-400 text-sm">UTC +5:00</p>
-                </div>
-              </div>
-              <div className="flex items-center space-x-3">
-                <span className="text-2xl">⏰</span>
-                <div>
-                  <p className="text-white font-medium">Working Hours</p>
-                  <p className="text-gray-400 text-sm">9:00 AM - 6:00 PM PKT</p>
-                </div>
-              </div>
-              <div className="flex items-center space-x-3">
-                <span className="text-2xl">📅</span>
-                <div>
-                  <p className="text-white font-medium">Response Time</p>
-                  <p className="text-gray-400 text-sm">Within 24 hours</p>
-                </div>
-              </div>
-            </div>
-          </div>
         </motion.div>
       </div>
     </div>

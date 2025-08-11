@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Code, Cpu, Database, Zap, Smartphone, Radio, Home, HardDrive, GitBranch, Flame, Plane, Star, Apple, Award, Check } from 'lucide-react';
 
 const PremiumSkills = ({ isDarkMode }) => {
   const [selectedCategory, setSelectedCategory] = useState('languages');
@@ -7,44 +8,44 @@ const PremiumSkills = ({ isDarkMode }) => {
   const skillCategories = {
     languages: {
       title: 'Programming Languages',
-      icon: '💻',
+      icon: <Code className="w-5 h-5" />,
       skills: [
-        { name: 'Swift', level: 95, icon: '🔶', description: 'Primary language for iOS development' },
-        { name: 'Objective-C', level: 80, icon: '🔷', description: 'Legacy iOS development' },
-        { name: 'C++', level: 75, icon: '⚙️', description: 'Performance-critical components' },
-        { name: 'JavaScript', level: 70, icon: '🟨', description: 'Web integration & React Native' }
+        { name: 'Swift', level: 95, icon: <Apple className="w-6 h-6 text-orange-500" />, description: 'Primary language for iOS development' },
+        { name: 'Objective-C', level: 80, icon: <Code className="w-6 h-6 text-blue-500" />, description: 'Legacy iOS development' },
+        { name: 'C++', level: 75, icon: <Cpu className="w-6 h-6 text-blue-400" />, description: 'Performance-critical components' },
+        { name: 'JavaScript', level: 70, icon: <Code className="w-6 h-6 text-yellow-400" />, description: 'Web integration & React Native' }
       ]
     },
     frameworks: {
       title: 'Frameworks & APIs',
-      icon: '🛠️',
+      icon: <Code className="w-5 h-5" />,
       skills: [
-        { name: 'SwiftUI', level: 92, icon: '🎨', description: 'Modern declarative UI framework' },
-        { name: 'UIKit', level: 90, icon: '📱', description: 'Traditional iOS UI framework' },
-        { name: 'ARKit', level: 85, icon: '🥽', description: 'Augmented reality experiences' },
-        { name: 'CoreBluetooth', level: 88, icon: '📡', description: 'BLE device communication' },
-        { name: 'RoomPlan', level: 80, icon: '🏠', description: '3D room scanning technology' },
-        { name: 'CoreData', level: 85, icon: '💾', description: 'Data persistence framework' }
+        { name: 'SwiftUI', level: 92, icon: <Smartphone className="w-6 h-6 text-blue-400" />, description: 'Modern declarative UI framework' },
+        { name: 'UIKit', level: 90, icon: <Smartphone className="w-6 h-6 text-purple-400" />, description: 'Traditional iOS UI framework' },
+        { name: 'ARKit', level: 85, icon: <Smartphone className="w-6 h-6 text-green-400" />, description: 'Augmented reality experiences' },
+        { name: 'CoreBluetooth', level: 88, icon: <Radio className="w-6 h-6 text-blue-400" />, description: 'BLE device communication' },
+        { name: 'RoomPlan', level: 80, icon: <Home className="w-6 h-6 text-yellow-400" />, description: '3D room scanning technology' },
+        { name: 'CoreData', level: 85, icon: <Database className="w-6 h-6 text-green-500" />, description: 'Data persistence framework' }
       ]
     },
     tools: {
       title: 'Development Tools',
-      icon: '🔧',
+      icon: <Code className="w-5 h-5" />,
       skills: [
-        { name: 'Xcode', level: 93, icon: '⚙️', description: 'Primary iOS development IDE' },
-        { name: 'Git', level: 88, icon: '📝', description: 'Version control system' },
-        { name: 'Firebase', level: 82, icon: '🔥', description: 'Backend services & analytics' },
-        { name: 'TestFlight', level: 90, icon: '✈️', description: 'Beta testing & distribution' }
+        { name: 'Xcode', level: 93, icon: <Code className="w-6 h-6 text-blue-400" />, description: 'Primary iOS development IDE' },
+        { name: 'Git', level: 88, icon: <GitBranch className="w-6 h-6 text-orange-500" />, description: 'Version control system' },
+        { name: 'Firebase', level: 82, icon: <Flame className="w-6 h-6 text-yellow-500" />, description: 'Backend services & analytics' },
+        { name: 'TestFlight', level: 90, icon: <Plane className="w-6 h-6 text-blue-400" />, description: 'Beta testing & distribution' }
       ]
     },
     specialties: {
       title: 'Specializations',
-      icon: '⭐',
+      icon: <Star className="w-5 h-5 text-yellow-400" />,
       skills: [
-        { name: 'BLE Integration', level: 90, icon: '📡', description: 'Bluetooth Low Energy protocols' },
-        { name: 'AR Development', level: 85, icon: '🥽', description: 'Immersive AR experiences' },
-        { name: 'Performance Optimization', level: 87, icon: '⚡', description: 'App speed & efficiency' },
-        { name: 'UI/UX Design', level: 80, icon: '🎨', description: 'User interface design' }
+        { name: 'BLE Integration', level: 90, icon: <Radio className="w-6 h-6 text-blue-400" />, description: 'Bluetooth Low Energy protocols' },
+        { name: 'AR Development', level: 85, icon: <Smartphone className="w-6 h-6 text-green-400" />, description: 'Immersive AR experiences' },
+        { name: 'Performance Optimization', level: 87, icon: <Zap className="w-6 h-6 text-yellow-400" />, description: 'App speed & efficiency' },
+        { name: 'UI/UX Design', level: 80, icon: <Smartphone className="w-6 h-6 text-purple-400" />, description: 'User interface design' }
       ]
     }
   };
@@ -55,21 +56,21 @@ const PremiumSkills = ({ isDarkMode }) => {
       issuer: 'Apple',
       date: '2023',
       verified: true,
-      icon: '🍎'
+      icon: <Apple className="w-8 h-8 mx-auto text-red-500" />
     },
     {
       name: 'Advanced ARKit Development',
       issuer: 'Apple Developer',
       date: '2023',
       verified: true,
-      icon: '🥽'
+      icon: <Smartphone className="w-8 h-8 mx-auto text-green-400" />
     },
     {
       name: 'Bluetooth Low Energy Specialist',
       issuer: 'Bluetooth SIG',
       date: '2022',
       verified: true,
-      icon: '📡'
+      icon: <Radio className="w-8 h-8 mx-auto text-blue-400" />
     }
   ];
 
@@ -133,7 +134,7 @@ const PremiumSkills = ({ isDarkMode }) => {
             className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all duration-300"
           >
             <div className="flex items-center space-x-3 mb-4">
-              <span className="text-3xl">{skill.icon}</span>
+              <div className="text-3xl">{skill.icon}</div>
               <div>
                 <h3 className="text-xl font-bold text-white">{skill.name}</h3>
                 <p className="text-gray-400 text-sm">{skill.description}</p>
@@ -200,13 +201,13 @@ const PremiumSkills = ({ isDarkMode }) => {
               whileHover={{ scale: 1.05 }}
               className="bg-gradient-to-br from-blue-500/10 to-purple-600/10 border border-blue-500/20 rounded-xl p-6 text-center"
             >
-              <div className="text-4xl mb-4">{cert.icon}</div>
+              <div className="flex justify-center mb-4">{cert.icon}</div>
               <h4 className="text-lg font-bold text-white mb-2">{cert.name}</h4>
               <p className="text-blue-400 font-medium mb-2">{cert.issuer}</p>
               <p className="text-gray-400 text-sm mb-3">{cert.date}</p>
               {cert.verified && (
                 <div className="flex items-center justify-center space-x-1 text-green-400 text-sm">
-                  <span>✓</span>
+                  <Check className="w-4 h-4" />
                   <span>Verified</span>
                 </div>
               )}

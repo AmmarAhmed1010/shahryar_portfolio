@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Home, User, Sparkle, Smartphone, FileText, PenLine, Mail } from 'lucide-react';
 
-const PremiumNavbar = ({ isDarkMode, setIsDarkMode, soundEnabled, setSoundEnabled }) => {
+const PremiumNavbar = ({ isDarkMode, setIsDarkMode }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -132,20 +132,6 @@ const PremiumNavbar = ({ isDarkMode, setIsDarkMode, soundEnabled, setSoundEnable
                 className="w-11 h-11 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300 shadow-lg"
               >
                 <span className="text-lg">{isDarkMode ? '☀️' : '🌙'}</span>
-              </motion.button>
-
-              {/* Sound Toggle */}
-              <motion.button
-                onClick={() => setSoundEnabled(!soundEnabled)}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className={`w-11 h-11 backdrop-blur-sm border rounded-xl flex items-center justify-center transition-all duration-300 shadow-lg ${
-                  soundEnabled 
-                    ? 'bg-green-500/20 border-green-400/30 text-green-400' 
-                    : 'bg-white/10 border-white/20 text-white hover:bg-white/20'
-                }`}
-              >
-                <span className="text-lg">{soundEnabled ? '🔊' : '🔇'}</span>
               </motion.button>
 
               {/* Mobile Menu Button */}

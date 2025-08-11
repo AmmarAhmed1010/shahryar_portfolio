@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { User, Briefcase, Zap, Smartphone, FileText, Check } from 'lucide-react';
 
 const PremiumResume = ({ isDarkMode }) => {
   const [activeTab, setActiveTab] = useState('overview');
@@ -130,10 +131,10 @@ const PremiumResume = ({ isDarkMode }) => {
   };
 
   const tabs = [
-    { id: 'overview', title: 'Overview', icon: '👤' },
-    { id: 'experience', title: 'Experience', icon: '💼' },
-    { id: 'skills', title: 'Skills', icon: '⚡' },
-    { id: 'projects', title: 'Projects', icon: '📱' }
+    { id: 'overview', title: 'Overview', icon: <User className="w-5 h-5" /> },
+    { id: 'experience', title: 'Experience', icon: <Briefcase className="w-5 h-5" /> },
+    { id: 'skills', title: 'Skills', icon: <Zap className="w-5 h-5" /> },
+    { id: 'projects', title: 'Projects', icon: <Smartphone className="w-5 h-5" /> }
   ];
 
   return (
@@ -160,7 +161,7 @@ const PremiumResume = ({ isDarkMode }) => {
           whileTap={{ scale: 0.95 }}
           className="inline-flex items-center space-x-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white px-8 py-4 rounded-xl font-semibold hover:shadow-lg transition-all duration-300"
         >
-          <span>📄</span>
+          <FileText className="w-5 h-5" />
           <span>Download PDF Resume</span>
         </motion.a>
       </motion.div>
@@ -217,7 +218,7 @@ const PremiumResume = ({ isDarkMode }) => {
                           transition={{ delay: index * 0.1 }}
                           className="flex items-center space-x-3 text-gray-300"
                         >
-                          <span className="text-green-400">✓</span>
+                          <Check className="w-4 h-4 text-green-400 flex-shrink-0" />
                           <span>{highlight}</span>
                         </motion.li>
                       ))}

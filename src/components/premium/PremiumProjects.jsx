@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Smartphone, Radio, Heart, Home, Star, X, Check, Github, Download, GitBranch, Zap, Cpu, Database, Smartphone as Phone, Home as House, Activity, GitBranch as Git, Zap as Bolt, Cpu as CpuIcon, Database as Db, Smartphone as PhoneIcon, Home as HomeIcon, Activity as ActivityIcon } from 'lucide-react';
 
 const PremiumProjects = ({ isDarkMode }) => {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -101,11 +102,11 @@ const PremiumProjects = ({ isDarkMode }) => {
   ];
 
   const categories = [
-    { id: 'all', name: 'All Projects', icon: '📱' },
-    { id: 'ble', name: 'Bluetooth LE', icon: '📡' },
-    { id: 'ar', name: 'Augmented Reality', icon: '🥽' },
-    { id: 'health', name: 'Health & Fitness', icon: '❤️' },
-    { id: 'iot', name: 'IoT & Smart Home', icon: '🏠' }
+    { id: 'all', name: 'All Projects', icon: <Smartphone className="w-5 h-5" /> },
+    { id: 'ble', name: 'Bluetooth LE', icon: <Radio className="w-5 h-5" /> },
+    { id: 'ar', name: 'Augmented Reality', icon: <Phone className="w-5 h-5" /> },
+    { id: 'health', name: 'Health & Fitness', icon: <Heart className="w-5 h-5 text-red-400" /> },
+    { id: 'iot', name: 'IoT & Smart Home', icon: <Home className="w-5 h-5" /> }
   ];
 
   const filteredProjects = filter === 'all' 
@@ -129,7 +130,7 @@ const PremiumProjects = ({ isDarkMode }) => {
             className="w-32 h-56 bg-gradient-to-b from-gray-800 to-black rounded-2xl p-1 shadow-2xl"
           >
             <div className="w-full h-full bg-gradient-to-b from-blue-900 to-purple-900 rounded-xl flex items-center justify-center">
-              <span className="text-4xl">📱</span>
+              <Smartphone className="w-12 h-12 text-white" />
             </div>
           </motion.div>
         </div>
@@ -154,7 +155,7 @@ const PremiumProjects = ({ isDarkMode }) => {
             <p className="text-blue-400 text-sm font-medium">{project.role}</p>
           </div>
           <div className="flex items-center space-x-1">
-            <span className="text-yellow-400">⭐</span>
+            <Star className="w-4 h-4 text-yellow-400" />
             <span className="text-white text-sm">{project.rating}</span>
           </div>
         </div>
@@ -177,8 +178,8 @@ const PremiumProjects = ({ isDarkMode }) => {
 
         {/* Stats */}
         <div className="flex items-center justify-between mb-4 text-sm text-gray-400">
-          <span>📥 {project.downloads}</span>
-          <span>⭐ {project.rating}/5.0</span>
+          <span className="flex items-center"><Download className="w-4 h-4 mr-1" /> {project.downloads}</span>
+          <span className="flex items-center"><Star className="w-4 h-4 mr-1 text-yellow-400" /> {project.rating}/5.0</span>
         </div>
 
         {/* Action Buttons */}
@@ -287,7 +288,7 @@ const PremiumProjects = ({ isDarkMode }) => {
                   onClick={() => setSelectedProject(null)}
                   className="text-gray-400 hover:text-white text-2xl"
                 >
-                  ×
+                  <X className="w-6 h-6" />
                 </button>
               </div>
 
@@ -300,7 +301,7 @@ const PremiumProjects = ({ isDarkMode }) => {
                   <ul className="space-y-2 mb-6">
                     {selectedProject.features.map((feature, i) => (
                       <li key={i} className="flex items-center space-x-2 text-gray-300">
-                        <span className="text-green-400">✓</span>
+                        <Check className="w-4 h-4 text-green-400" />
                         <span>{feature}</span>
                       </li>
                     ))}
@@ -321,7 +322,7 @@ const PremiumProjects = ({ isDarkMode }) => {
                   <div className="space-y-3 mb-6">
                     <div className="flex justify-between">
                       <span className="text-gray-400">Rating</span>
-                      <span className="text-white">{selectedProject.rating}/5.0 ⭐</span>
+                      <span className="text-white flex items-center">{selectedProject.rating}/5.0 <Star className="w-4 h-4 ml-1 text-yellow-400" /></span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-400">Downloads</span>
@@ -341,7 +342,7 @@ const PremiumProjects = ({ isDarkMode }) => {
                       rel="noopener noreferrer"
                       className="bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 px-6 rounded-lg font-medium text-center hover:shadow-lg transition-all duration-300"
                     >
-                      📱 View on App Store
+                      <span className="flex items-center justify-center"><Smartphone className="w-5 h-5 mr-2" /> View on App Store</span>
                     </a>
                     <div className="grid grid-cols-2 gap-3">
                       <a
@@ -350,7 +351,7 @@ const PremiumProjects = ({ isDarkMode }) => {
                         rel="noopener noreferrer"
                         className="bg-white/10 text-white py-2 px-4 rounded-lg font-medium text-center hover:bg-white/20 transition-all duration-300"
                       >
-                        💻 GitHub
+                        <span className="flex items-center justify-center"><Github className="w-5 h-5 mr-2" /> GitHub</span>
                       </a>
                       <a
                         href={selectedProject.testFlightLink}
@@ -358,7 +359,7 @@ const PremiumProjects = ({ isDarkMode }) => {
                         rel="noopener noreferrer"
                         className="bg-white/10 text-white py-2 px-4 rounded-lg font-medium text-center hover:bg-white/20 transition-all duration-300"
                       >
-                        ✈️ TestFlight
+                        <span className="flex items-center justify-center"><Plane className="w-5 h-5 mr-2" /> TestFlight</span>
                       </a>
                     </div>
                   </div>

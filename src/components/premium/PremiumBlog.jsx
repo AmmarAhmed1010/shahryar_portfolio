@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Calendar, Clock, Smartphone, FileText, Hourglass, Send } from 'lucide-react';
 
 const PremiumBlog = ({ isDarkMode }) => {
   const [selectedPost, setSelectedPost] = useState(null);
@@ -84,8 +85,8 @@ const PremiumBlog = ({ isDarkMode }) => {
                     <p className="text-gray-300 mb-6">{featuredPost.excerpt}</p>
                     
                     <div className="flex items-center space-x-4 mb-6 text-sm text-gray-400">
-                      <span>📅 {featuredPost.date}</span>
-                      <span>⏱️ {featuredPost.readTime}</span>
+                      <span className="flex items-center"><Calendar className="w-4 h-4 mr-1" /> {featuredPost.date}</span>
+                      <span className="flex items-center"><Clock className="w-4 h-4 mr-1" /> {featuredPost.readTime}</span>
                       <span className="px-2 py-1 bg-purple-500/20 text-purple-400 rounded">
                         {featuredPost.category}
                       </span>
@@ -111,7 +112,7 @@ const PremiumBlog = ({ isDarkMode }) => {
 
                   <div className="relative">
                     <div className="w-full h-64 bg-gradient-to-br from-blue-500/20 to-purple-600/20 rounded-xl flex items-center justify-center">
-                      <span className="text-6xl">📱</span>
+                      <Smartphone className="w-16 h-16 text-blue-400" />
                     </div>
                   </div>
                 </div>
@@ -135,7 +136,7 @@ const PremiumBlog = ({ isDarkMode }) => {
           >
             {/* Post Image */}
             <div className="h-48 bg-gradient-to-br from-blue-500/20 to-purple-600/20 flex items-center justify-center">
-              <span className="text-4xl">📝</span>
+              <FileText className="w-10 h-10 text-blue-400" />
             </div>
 
             {/* Post Content */}
@@ -159,7 +160,7 @@ const PremiumBlog = ({ isDarkMode }) => {
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-gray-400 text-xs">📅 {post.date}</span>
+                <span className="text-gray-400 text-xs flex items-center"><Calendar className="w-3 h-3 mr-1" /> {post.date}</span>
                 <motion.button
                   onClick={() => setSelectedPost(post)}
                   whileHover={{ scale: 1.05 }}
@@ -196,7 +197,9 @@ const PremiumBlog = ({ isDarkMode }) => {
               transition={{ delay: index * 0.1 }}
               className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 opacity-60"
             >
-              <div className="text-3xl mb-3">⏳</div>
+              <div className="flex justify-center mb-3">
+                <Hourglass className="w-8 h-8 text-yellow-400" />
+              </div>
               <h4 className="text-white font-medium">{title}</h4>
               <p className="text-gray-400 text-sm mt-2">Coming soon...</p>
             </motion.div>
@@ -224,7 +227,10 @@ const PremiumBlog = ({ isDarkMode }) => {
             whileTap={{ scale: 0.95 }}
             className="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300"
           >
-            Subscribe
+            <span className="flex items-center justify-center">
+              <Send className="w-4 h-4 mr-2" />
+              Subscribe
+            </span>
           </motion.button>
         </div>
       </motion.div>

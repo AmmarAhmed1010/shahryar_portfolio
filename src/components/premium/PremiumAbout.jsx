@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { GraduationCap, MapPin, Briefcase, Award, Download, Check, Star, Code, Smartphone, Radio, Home, Database, Cpu } from 'lucide-react';
 
 const PremiumAbout = ({ isDarkMode }) => {
   const experiences = [
@@ -30,14 +31,14 @@ const PremiumAbout = ({ isDarkMode }) => {
   ];
 
   const skills = [
-    { name: 'Swift', level: 95, icon: '🔶' },
-    { name: 'SwiftUI', level: 90, icon: '🎨' },
-    { name: 'ARKit', level: 85, icon: '🥽' },
-    { name: 'CoreBluetooth', level: 88, icon: '📡' },
-    { name: 'RoomPlan', level: 80, icon: '🏠' },
-    { name: 'Core Data', level: 85, icon: '💾' },
-    { name: 'UIKit', level: 92, icon: '📱' },
-    { name: 'Xcode', level: 93, icon: '⚙️' }
+    { name: 'Swift', level: 95, icon: <Code className="w-6 h-6 text-orange-500" /> },
+    { name: 'SwiftUI', level: 90, icon: <Smartphone className="w-6 h-6 text-blue-400" /> },
+    { name: 'ARKit', level: 85, icon: <Smartphone className="w-6 h-6 text-green-400" /> },
+    { name: 'CoreBluetooth', level: 88, icon: <Radio className="w-6 h-6 text-blue-400" /> },
+    { name: 'RoomPlan', level: 80, icon: <Home className="w-6 h-6 text-yellow-400" /> },
+    { name: 'Core Data', level: 85, icon: <Database className="w-6 h-6 text-green-500" /> },
+    { name: 'UIKit', level: 92, icon: <Smartphone className="w-6 h-6 text-purple-400" /> },
+    { name: 'Xcode', level: 93, icon: <Code className="w-6 h-6 text-blue-400" /> }
   ];
 
   return (
@@ -71,28 +72,28 @@ const PremiumAbout = ({ isDarkMode }) => {
             <h3 className="text-2xl font-bold text-white mb-6">Personal Information</h3>
             <div className="space-y-4">
               <div className="flex items-center space-x-4">
-                <span className="text-2xl">🎓</span>
+                <GraduationCap className="w-6 h-6 text-blue-400" />
                 <div>
                   <p className="text-white font-medium">Education</p>
                   <p className="text-gray-400">BS in Software Engineering</p>
                 </div>
               </div>
               <div className="flex items-center space-x-4">
-                <span className="text-2xl">📍</span>
+                <MapPin className="w-6 h-6 text-blue-400" />
                 <div>
                   <p className="text-white font-medium">Location</p>
                   <p className="text-gray-400">Pakistan</p>
                 </div>
               </div>
               <div className="flex items-center space-x-4">
-                <span className="text-2xl">💼</span>
+                <Briefcase className="w-6 h-6 text-blue-400" />
                 <div>
                   <p className="text-white font-medium">Experience</p>
                   <p className="text-gray-400">3+ Years iOS Development</p>
                 </div>
               </div>
               <div className="flex items-center space-x-4">
-                <span className="text-2xl">🏆</span>
+                <Award className="w-6 h-6 text-blue-400" />
                 <div>
                   <p className="text-white font-medium">Achievements</p>
                   <p className="text-gray-400">Best Performance Award, Essay Award</p>
@@ -140,7 +141,7 @@ const PremiumAbout = ({ isDarkMode }) => {
                       </defs>
                     </svg>
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="text-2xl">{skill.icon}</span>
+                      <div className="w-6 h-6 flex items-center justify-center">{skill.icon}</div>
                     </div>
                   </div>
                   <p className="text-white font-medium text-sm">{skill.name}</p>
@@ -162,7 +163,7 @@ const PremiumAbout = ({ isDarkMode }) => {
               whileTap={{ scale: 0.95 }}
               className="bg-white text-blue-600 px-8 py-3 rounded-xl font-semibold hover:bg-gray-100 transition-colors duration-300 flex items-center space-x-2 mx-auto"
             >
-              <span>📄</span>
+              <Download className="w-5 h-5" />
               <span>Download PDF</span>
             </motion.button>
           </motion.div>
@@ -217,7 +218,7 @@ const PremiumAbout = ({ isDarkMode }) => {
                     <p className="text-white font-medium text-sm">Key Achievements:</p>
                     {exp.achievements.map((achievement, i) => (
                       <div key={i} className="flex items-center space-x-2">
-                        <span className="text-green-400">✓</span>
+                        <Check className="w-4 h-4 text-green-400" />
                         <span className="text-gray-300 text-sm">{achievement}</span>
                       </div>
                     ))}
